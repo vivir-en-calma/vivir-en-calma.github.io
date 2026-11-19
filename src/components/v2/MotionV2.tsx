@@ -155,7 +155,11 @@ export default function MotionV2() {
       const moms = $$(".v2-mom");
       const indice = $$(".v2-mom-indice li");
       const num = $("#mom-n");
+      let actual = -1;
       const activar = (n: number) => {
+        // Solo toca la página cuando cambia el momento, no en cada movimiento del scroll.
+        if (n === actual) return;
+        actual = n;
         moms.forEach((m, i) => m.classList.toggle("activo", i === n));
         indice.forEach((m, i) => m.classList.toggle("activo", i === n));
         if (num) num.textContent = String(n + 1).padStart(2, "0");
@@ -282,7 +286,9 @@ export default function MotionV2() {
       svg.setAttribute("height", String(H));
       svg.style.height = `${H}px`;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      const fin = H - vh * 0.6;
+      // El vuelo termina antes del formulario de opinión, para no pasar por encima de los campos.
+      const opinion = document.getElementById("opinion");
+      const fin = opinion ? opinion.getBoundingClientRect().top + window.scrollY - vh * 0.5 : H - vh * 0.6;
       const n = Math.max(6, Math.round((fin - y0) / (vh * 0.9)));
       const m = 0.06;
       const pts: Array<[number, number]> = [];

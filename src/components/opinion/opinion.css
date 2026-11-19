@@ -1,0 +1,151 @@
+/* Formulario de opinión al final de la portada. */
+
+.op {
+  padding: 12vh 0 14vh;
+  background: #e3f0f2;
+}
+
+.op-in {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.op h2 {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  color: #197885;
+}
+
+.op-intro {
+  margin: 0 0 28px;
+  font-size: 1.1rem;
+}
+
+.op-form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 40px -28px rgba(12, 30, 42, 0.45);
+}
+
+.op-campo {
+  display: grid;
+  gap: 8px;
+}
+
+.op-campo span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.op-campo i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #197885;
+  color: #fff;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.op-campo textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--c-line);
+  border-radius: 14px;
+  background: #fbfdfd;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.op-campo textarea:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 1px;
+  border-color: #197885;
+}
+
+.op-trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.op-nota {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--c-muted);
+}
+
+.op-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #8a1c14;
+  font-size: 0.95rem;
+}
+
+.op-enviar,
+.op-otra {
+  justify-self: start;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #197885;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.op-enviar:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.op-enviar:focus-visible,
+.op-otra:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 3px;
+}
+
+.op-gracias {
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+}
+
+.op-gracias b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+  color: #197885;
+}
+
+.op-gracias p {
+  margin: 0 0 18px;
+}
+
+.op-otra {
+  justify-self: center;
+  background: transparent;
+  border: 1.5px solid #197885;
+  color: #197885;
+}

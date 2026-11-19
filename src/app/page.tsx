@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Rich from "@/components/cartilla/Rich";
 import Guia from "@/components/guia/Guia";
+import Opinion from "@/components/opinion/Opinion";
 import Compartir from "@/components/compartir/Compartir";
 import { BotonInstalar } from "@/components/pwa/SinConexion";
 import MotionV2 from "@/components/v2/MotionV2";
@@ -90,7 +91,7 @@ export default function Inicio() {
                   ["--m" as string]: COLOR_MODULO[m.id],
                 }}
               >
-                <img src={ilustracion(m.icono)} alt="" />
+                <img decoding="async" src={ilustracion(m.icono)} alt="" />
               </span>
             ))}
           </div>
@@ -121,7 +122,7 @@ export default function Inicio() {
         <path className="guia-trazo" id="trazo-base" />
         <path className="estela" id="trazo" />
       </svg>
-      <img className="v2-libelula" id="libelula" src={ilustracion("libelula")} alt="" aria-hidden="true" width={84} height={79} />
+      <img decoding="async" className="v2-libelula" id="libelula" src={ilustracion("libelula")} alt="" aria-hidden="true" width={84} height={79} />
 
       {/* 2. La frase */}
       <section className="v2-cita v2-full" aria-label="Frase">
@@ -154,7 +155,7 @@ export default function Inicio() {
       <section className="v2-simbolo v2-full" aria-labelledby="simbolo-t">
         <div className="v2-wrap v2-dos">
           <div className="v2-logo">
-            <img src={ilustracion("logo-libelula")} alt="Logo del Proyecto Libélula" width={563} height={438} />
+            <img decoding="async" src={ilustracion("logo-libelula")} alt="Logo del Proyecto Libélula" width={563} height={438} />
           </div>
           <div className="fx">
             <p className="eyebrow">El símbolo</p>
@@ -197,7 +198,7 @@ export default function Inicio() {
                   <h3>{m.nombre}</h3>
                   <p>{m.descripcion}</p>
                 </div>
-                <img src={ilustracion(m.imagen)} alt="" width={330} height={309} />
+                <img decoding="async" src={ilustracion(m.imagen)} alt="" width={330} height={309} />
               </article>
             ))}
             <ol className="v2-mom-indice" aria-hidden="true">
@@ -252,7 +253,7 @@ export default function Inicio() {
                   {modulos.map((m) => (
                     <li key={m.id} style={{ ["--m" as string]: COLOR_MODULO[m.id] }}>
                       <Link href={`/${m.id}/`} aria-label={`Módulo ${m.numero}: ${m.verbo}. ${m.contenido}`}>
-                        <img src={ilustracion(m.icono)} alt="" />
+                        <img decoding="async" src={ilustracion(m.icono)} alt="" />
                         <span className="lb-num">{m.numero}.</span>
                         <span className="lb-verbo">
                           {m.verbo}
@@ -266,12 +267,12 @@ export default function Inicio() {
               </nav>
               <div className="lb-tapa">
                 <div className="lb-cara lb-frente" aria-hidden="true" style={{ ["--fondo" as string]: `url(${ilustracion("fondo-portada")})` }}>
-                  <img src={ilustracion("libelula")} alt="" width={64} height={60} />
+                  <img decoding="async" src={ilustracion("libelula")} alt="" width={64} height={60} />
                   <b>Vivir en calma</b>
                   <span>Una guía para cuidar mi cuerpo y mis emociones</span>
                 </div>
                 <div className="lb-cara lb-dorso lb-papel">
-                  <img src={ilustracion("logo-libelula")} alt="Proyecto Libélula" width={563} height={438} />
+                  <img decoding="async" src={ilustracion("logo-libelula")} alt="Proyecto Libélula" width={563} height={438} />
                   <p>Siete acciones que pueden acompañarte en el cuidado de tu salud y tu bienestar. Puedes ir en orden o abrir la que necesites.</p>
                   <AvanceGeneral total={modulos.length} />
                 </div>
@@ -280,6 +281,9 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+
+      {/* 9. Opinión: preguntas abiertas que llegan al equipo del proyecto */}
+      <Opinion />
 
       <Guia id="cartilla" {...guiaCartilla} />
     </div>

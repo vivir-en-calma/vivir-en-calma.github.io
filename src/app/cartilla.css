@@ -10,10 +10,20 @@
   --c-accent-soft: #e2f0f2;
   --m: var(--c-accent);
   min-height: 100vh;
-  background: var(--c-bg) var(--fondo-pag, none) center top / cover no-repeat fixed;
   color: var(--c-text);
   font-size: 1.15rem;
   line-height: 1.65;
+}
+
+/* Fondo de acuarela en una capa fija propia: el navegador la mueve sin repintar la página en
+   cada scroll (background-attachment: fixed obligaba a repintar toda la pantalla y daba tirones). */
+.cartilla::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-bg) var(--fondo-pag, none) center top / cover no-repeat;
+  pointer-events: none;
 }
 
 .cartilla h1,
@@ -34,8 +44,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(247, 248, 250, 0.92);
-  backdrop-filter: blur(10px);
+  background: rgba(247, 248, 250, 0.97);
   border-bottom: 1px solid var(--c-line);
 }
 
@@ -766,6 +775,9 @@
 
 /* Impresión: solo la lista de medicamentos */
 @media print {
+  .cartilla::before {
+    display: none;
+  }
   .c-top,
   .c-foot,
   .tabs,

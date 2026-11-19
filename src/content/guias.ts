@@ -19,14 +19,20 @@ export const guiaCartilla = {
       texto: "Primero lees algo breve, luego lo pones a prueba con un ejercicio y al final te llevas una idea para tu día a día.",
     },
     {
-      objetivo: ".lb-titulo",
+      objetivo: ".lb-indice",
+      alFinalDe: ".lb-seccion",
       titulo: "Tu cartilla",
-      texto: "Al final del recorrido se arma tu cartilla. Ábrela y elige un módulo: puedes ir en orden o abrir el que necesites.",
+      texto: "Al final del recorrido se arma tu cartilla. Toca un módulo del índice para empezar: puedes ir en orden o abrir el que necesites.",
+    },
+    {
+      objetivo: "#opinion h2",
+      titulo: "Tu opinión cuenta",
+      texto: "Al final puedes contarnos qué te pareció la cartilla. Es lo único que se envía: llega al equipo del proyecto y no te pedimos tu nombre.",
     },
     {
       objetivo: ".c-foot",
       titulo: "Lo tuyo se queda contigo",
-      texto: "Lo que escribes y marcas se guarda solo en este celular o computador. No se envía a ninguna parte.",
+      texto: "Lo que escribes y marcas en los ejercicios se guarda solo en este celular o computador. No se envía a ninguna parte.",
     },
     {
       objetivo: ".c-ayuda",
@@ -37,6 +43,7 @@ export const guiaCartilla = {
   final: {
     titulo: "¡Lista tu cartilla!",
     texto: "Empieza por el primer módulo o por el que más te llame la atención.",
+    accion: { texto: "Empezar por Conocerme", href: "/conocerme/" },
   },
 };
 
@@ -69,12 +76,12 @@ export const guiaModulo = {
     },
     {
       objetivo: ".m-head .back",
-      titulo: "Vuelve al mapa",
-      texto: "Desde aquí regresas al mapa de la cartilla para elegir otro módulo.",
+      titulo: "Vuelve al índice",
+      texto: "Desde aquí regresas al inicio, donde está el índice de la cartilla, para elegir otro módulo.",
     },
   ] satisfies PasoGuia[],
   final: {
     titulo: "¡Listo!",
-    texto: "Al terminar el último paso, marca el módulo como completado y la libélula avanzará en tu mapa.",
+    texto: "Al llegar al último paso, toca «Terminé este módulo» y quedará marcado como completado en el índice de tu cartilla.",
   },
 };

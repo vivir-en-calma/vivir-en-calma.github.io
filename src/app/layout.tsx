@@ -52,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 dispositivo.
               </p>
               <p className="c-foot-links">
+                <Link href="/#opinion">Danos tu opinión</Link>
                 <Link href="/creditos/">Créditos y referencias</Link>
                 <Link href="/codigos-qr/">Código QR</Link>
               </p>

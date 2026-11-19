@@ -14,6 +14,8 @@ export type PasoGuia = {
   objetivo: string;
   titulo: string;
   texto: string;
+  /** Baja hasta el final de este contenedor antes de resaltar (escenas que se arman con el scroll). */
+  alFinalDe?: string;
   /** Algo que la persona debe hacer; el paso avanza cuando se emite `evento`. */
   tarea?: { texto: string; evento: string };
 };
@@ -85,10 +87,10 @@ export default function Guia({
     if (yaVista(id)) return;
     // Si la cartilla se está armando (entrada del módulo), espera a que termine.
     let t = 0;
-    const invitar = () => {
-      t = window.setTimeout(() => (document.querySelector(".lb-entrada") ? invitar() : setFase("invitacion")), 1400);
+    const invitar = (espera: number) => {
+      t = window.setTimeout(() => (document.querySelector(".lb-entrada") ? invitar(400) : setFase("invitacion")), espera);
     };
-    invitar();
+    invitar(1400);
     return () => window.clearTimeout(t);
   }, [id]);
 
@@ -188,12 +190,20 @@ export default function Guia({
   useEffect(() => {
     if (!paso) return;
     const el = document.querySelector(paso.objetivo);
-    if (el) llevarA(el);
-    const t = window.setTimeout(() => {
-      ubicar();
-      setVisible(true);
-      siguienteBtn.current?.focus({ preventScroll: true });
-    }, 650);
+    const contenedor = paso.alFinalDe ? document.querySelector(paso.alFinalDe) : null;
+    if (contenedor) {
+      // La escena termina de armarse al llegar a su final; se espera a que se acomode.
+      const r = contenedor.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + r.bottom - window.innerHeight, behavior: "smooth" });
+    } else if (el) llevarA(el);
+    const t = window.setTimeout(
+      () => {
+        ubicar();
+        setVisible(true);
+        siguienteBtn.current?.focus({ preventScroll: true });
+      },
+      contenedor ? 2200 : 650,
+    );
     return () => window.clearTimeout(t);
   }, [paso, ubicar]);
 
