@@ -91,6 +91,22 @@
   color: var(--c-muted);
 }
 
+.op-correo {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff8e1;
+}
+
+.op-correo p {
+  margin: 0;
+}
+
+.op-correo .op-nota b {
+  overflow-wrap: anywhere;
+}
+
 .op-error {
   margin: 0;
   padding: 12px 14px;
@@ -102,6 +118,10 @@
 
 .op-enviar,
 .op-otra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   justify-self: start;
   min-height: 50px;
   padding: 0 28px;
