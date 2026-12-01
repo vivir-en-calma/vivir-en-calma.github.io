@@ -11,7 +11,7 @@ import "./opinion.css";
 const DESTINO = "martha.torres@urosario.edu.co";
 const ASUNTO = "Opinión sobre la cartilla «Vivir en calma»";
 // Clave pública de Web3Forms (llega al correo de destino al registrarlo en web3forms.com).
-const CLAVE_WEB3FORMS = "";
+const CLAVE_WEB3FORMS = "cc728b63-f690-4fee-a3a3-86c937a4d7c6";
 
 const PREGUNTAS = [
   { id: "util", texto: "¿Qué tan útil te ha resultado la cartilla?" },
