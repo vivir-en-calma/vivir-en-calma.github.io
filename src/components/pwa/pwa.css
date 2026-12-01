@@ -28,3 +28,63 @@
     display: none;
   }
 }
+
+/* Sección «Llévala contigo» (portada, antes del formulario de opinión). */
+.inst {
+  padding: 10vh 0;
+  background: #fff;
+}
+
+.inst-in {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.inst-in > img {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  box-shadow: 0 12px 24px -14px rgba(12, 30, 42, 0.5);
+}
+
+.inst h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height: 1.05;
+  color: #197885;
+}
+
+.inst p {
+  margin: 0 0 18px;
+}
+
+.inst .btn.instalar {
+  min-height: 50px;
+  padding: 0 26px;
+  font-size: 1.05rem;
+}
+
+.inst-pasos {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.inst-pasos li + li {
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .inst-in {
+    flex-direction: column;
+  }
+  .inst-in > img {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+}

@@ -4,7 +4,7 @@ import Rich from "@/components/cartilla/Rich";
 import Guia from "@/components/guia/Guia";
 import Opinion from "@/components/opinion/Opinion";
 import Compartir from "@/components/compartir/Compartir";
-import { BotonInstalar } from "@/components/pwa/SinConexion";
+import { BotonInstalar, SeccionInstalar } from "@/components/pwa/SinConexion";
 import MotionV2 from "@/components/v2/MotionV2";
 import { AvanceGeneral, EstadoModulo } from "@/components/v2/Avance";
 import { guiaCartilla } from "@/content/guias";
@@ -281,6 +281,9 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+
+      {/* Instalar en el celular (solo aparece donde se puede) */}
+      <SeccionInstalar />
 
       {/* 9. Opinión: preguntas abiertas que llegan al equipo del proyecto */}
       <Opinion />

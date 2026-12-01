@@ -286,9 +286,10 @@ export default function MotionV2() {
       svg.setAttribute("height", String(H));
       svg.style.height = `${H}px`;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      // El vuelo termina antes del formulario de opinión, para no pasar por encima de los campos.
-      const opinion = document.getElementById("opinion");
-      const fin = opinion ? opinion.getBoundingClientRect().top + window.scrollY - vh * 0.5 : H - vh * 0.6;
+      // El vuelo termina con el libro, antes de «Llévala contigo» y del formulario de opinión,
+      // para no pasar por encima de sus textos ni de los campos.
+      const libro = document.querySelector(".lb-seccion");
+      const fin = libro ? libro.getBoundingClientRect().bottom + window.scrollY - vh * 0.5 : H - vh * 0.6;
       const n = Math.max(6, Math.round((fin - y0) / (vh * 0.9)));
       const m = 0.06;
       const pts: Array<[number, number]> = [];
@@ -340,7 +341,9 @@ export default function MotionV2() {
     const mover = (t: number) => {
       if (!lut.length || !trazo || !fly) return;
       const y = window.scrollY + window.innerHeight * 0.5;
-      const r = enY(Math.min(Math.max(y, lut[0][2]), lut[lut.length - 1][2]));
+      // Al terminar el trazo, la libélula se queda posada en su último punto (no sigue a la pantalla).
+      const yv = Math.min(y, lut[lut.length - 1][2]);
+      const r = enY(Math.max(yv, lut[0][2]));
       trazo.style.strokeDashoffset = String(total - r[0]);
       if (primero) {
         curX = r[1];
@@ -353,7 +356,7 @@ export default function MotionV2() {
       const visible = y > y0 - window.innerHeight * 0.1;
       const bob = Math.sin(t * 3) * 6;
       fly.style.opacity = visible ? "1" : "0";
-      fly.style.transform = `translate(${curX}px, ${y + bob}px) translate(-50%, -50%) rotate(${dx * -0.8}deg) scaleX(${mira})`;
+      fly.style.transform = `translate(${curX}px, ${yv + bob}px) translate(-50%, -50%) rotate(${dx * -0.8}deg) scaleX(${mira})`;
     };
     gsap.ticker.add(mover);
 
